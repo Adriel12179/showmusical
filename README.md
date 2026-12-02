@@ -24,7 +24,7 @@ O sistema permite visualizar o mapa de lugares, selecionar assentos disponíveis
 
 - Francisco Adriel Miranda Martins
 - Eduardo de Sousa Almeida Pontes
-- [Nome do integrante 3]
+- Wendel Peterson Canete da Silva
 
 ## Como executar
 
