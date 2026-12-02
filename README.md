@@ -23,7 +23,7 @@ O sistema permite visualizar o mapa de lugares, selecionar assentos disponíveis
 ## Integrantes
 
 - Francisco Adriel Miranda Martins
-- [Nome do integrante 2]
+- Eduardo de Sousa Almeida Pontes
 - [Nome do integrante 3]
 
 ## Como executar
