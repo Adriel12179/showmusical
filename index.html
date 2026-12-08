@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve Seu Assento [PLACEHOLDER]</title>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SE NECESSÁRIO, MUDAR NAV -->
+    <nav>
+        <div id="barra-nav">
+            <p id="ifce">IFCE - CAMPUS MARANGUAPE</p>
+            <a class="nav-item" href=""><p>INÍCIO</p></a>
+            <a class="nav-item" href=""><p>RESERVA</p></a>
+            <a class="nav-item" href=""><p>SOBRE</p></a>
+        </div>
+    </nav>
+
+    <header id="titulo">
+        <h1>RESERVE SEU ASSENTO</h1>
+    </header>
+
+    <div id="mapa">
+
+        <div id="palco">
+            <p>PALCO</p>
+        </div>
+
+        <div id="assentos">
+
+            <div id="primeiro-grupo-assentos">
+                <div class="fileira">
+                    <button type="button" class="assento">A01</button>
+                    <button type="button" class="assento">A02</button>
+                    <button type="button" class="assento">A03</button>
+                    <button type="button" class="assento">A04</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">B01</button>
+                    <button type="button" class="assento">B02</button>
+                    <button type="button" class="assento">B03</button>
+                    <button type="button" class="assento">B04</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">C01</button>
+                    <button type="button" class="assento">C02</button>
+                    <button type="button" class="assento">C03</button>
+                    <button type="button" class="assento">C04</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">D01</button>
+                    <button type="button" class="assento">D02</button>
+                    <button type="button" class="assento">D03</button>
+                    <button type="button" class="assento">D04</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">E01</button>
+                    <button type="button" class="assento">E02</button>
+                    <button type="button" class="assento">E03</button>
+                    <button type="button" class="assento">E04</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">F01</button>
+                    <button type="button" class="assento">F02</button>
+                    <button type="button" class="assento">F03</button>
+                    <button type="button" class="assento">F04</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">G01</button>
+                    <button type="button" class="assento">G02</button>
+                    <button type="button" class="assento">G03</button>
+                    <button type="button" class="assento">G04</button>
+                </div>
+            </div>
+
+            <div id="segundo-grupo-assentos">
+                <div class="fileira">
+                    <button type="button" class="assento">A05</button>
+                    <button type="button" class="assento">A06</button>
+                    <button type="button" class="assento">A07</button>
+                    <button type="button" class="assento">A08</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">B05</button>
+                    <button type="button" class="assento">B06</button>
+                    <button type="button" class="assento">B07</button>
+                    <button type="button" class="assento">B08</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">C05</button>
+                    <button type="button" class="assento">C06</button>
+                    <button type="button" class="assento">C07</button>
+                    <button type="button" class="assento">C08</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">D05</button>
+                    <button type="button" class="assento">D06</button>
+                    <button type="button" class="assento">D07</button>
+                    <button type="button" class="assento">D08</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">E05</button>
+                    <button type="button" class="assento">E06</button>
+                    <button type="button" class="assento">E07</button>
+                    <button type="button" class="assento">E08</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">F05</button>
+                    <button type="button" class="assento">F06</button>
+                    <button type="button" class="assento">F07</button>
+                    <button type="button" class="assento">F08</button>
+                </div>
+
+                <div class="fileira">
+                    <button type="button" class="assento">G05</button>
+                    <button type="button" class="assento">G06</button>
+                    <button type="button" class="assento">G07</button>
+                    <button type="button" class="assento">G08</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="informacoes-assento">
+
+        <h2>INFORMAÇÕES DO ASSENTO</h2>
+
+        <div id="detalhes-assento">
+            <p>Assento selecionado: <span id="assento-selecionado">Nenhum</span></p>
+
+            <p>Fileira: <span id="fileira-selecionada">--</span></p>
+
+            <p>Status: <span id="status-assento">Aguardando seleção</span></p>
+        </div>
+
+        <button type="button" id="confirmar-reserva" disabled>
+            CONFIRMAR RESERVA
+        </button>
+
+    </div>
+
+    <footer>
+        <p>Desenvolvido por Wendel, Eduardo e Adriel</p>
+    </footer>
+</body>
+</html>
