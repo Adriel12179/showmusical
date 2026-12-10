@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reserve Seu Assento [PLACEHOLDER]</title>
+    <title>Reserve Seu Assento</title>
     <script src="script.js" defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- SE NECESSÁRIO, MUDAR NAV -->
+
+    <!-- NAVEGAÇÃO -->
     <nav>
         <div id="barra-nav">
             <p id="ifce">IFCE - CAMPUS MARANGUAPE</p>
@@ -19,10 +20,12 @@
         </div>
     </nav>
 
+    <!-- TÍTULO -->
     <header id="titulo">
         <h1>RESERVE SEU ASSENTO</h1>
     </header>
 
+    <!-- MAPA DE ASSENTOS -->
     <div id="mapa">
 
         <div id="palco">
@@ -32,6 +35,7 @@
         <div id="assentos">
 
             <div id="primeiro-grupo-assentos">
+
                 <div class="fileira">
                     <button type="button" class="assento">A01</button>
                     <button type="button" class="assento">A02</button>
@@ -80,9 +84,11 @@
                     <button type="button" class="assento">G03</button>
                     <button type="button" class="assento">G04</button>
                 </div>
+
             </div>
 
             <div id="segundo-grupo-assentos">
+
                 <div class="fileira">
                     <button type="button" class="assento">A05</button>
                     <button type="button" class="assento">A06</button>
@@ -131,31 +137,62 @@
                     <button type="button" class="assento">G07</button>
                     <button type="button" class="assento">G08</button>
                 </div>
+
             </div>
 
         </div>
     </div>
 
+    <!-- INFORMAÇÕES DA SELEÇÃO -->
     <div id="informacoes-assento">
 
-        <h2>INFORMAÇÕES DO ASSENTO</h2>
+        <h2>INFORMAÇÕES DOS ASSENTOS</h2>
 
         <div id="detalhes-assento">
-            <p>Assento selecionado: <span id="assento-selecionado">Nenhum</span></p>
 
-            <p>Fileira: <span id="fileira-selecionada">--</span></p>
+            <p>
+                Assentos selecionados:
+                <span id="assento-selecionado">Nenhum</span>
+            </p>
 
-            <p>Status: <span id="status-assento">Aguardando seleção</span></p>
+            <p>
+                Fileiras:
+                <span id="fileira-selecionada">--</span>
+            </p>
+
+            <p>
+                Quantidade de assentos:
+                <span id="quantidade-assentos">0</span>
+            </p>
+
+            <p>
+                Resumo da seleção:
+                <span id="resumo-assentos">Nenhum assento selecionado</span>
+            </p>
+
+            <p>
+                Status:
+                <span id="status-assento">Aguardando seleção</span>
+            </p>
+
         </div>
 
+        <!-- BOTÃO PARA LIMPAR A SELEÇÃO -->
+        <button type="button" id="limpar-selecao" disabled>
+            LIMPAR SELEÇÃO
+        </button>
+
+        <!-- BOTÃO PARA CONFIRMAR A RESERVA -->
         <button type="button" id="confirmar-reserva" disabled>
             CONFIRMAR RESERVA
         </button>
 
     </div>
 
+    <!-- RODAPÉ -->
     <footer>
         <p>Desenvolvido por Wendel, Eduardo e Adriel</p>
     </footer>
+
 </body>
 </html>

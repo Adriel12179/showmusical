@@ -4,24 +4,67 @@ document.addEventListener("DOMContentLoaded", () => {
     // Seleciona todos os assentos existentes no HTML
     const assentos = document.querySelectorAll(".assento");
 
-    // Captura os elementos que mostram as informações do assento
+    // Captura os elementos que mostram as informações dos assentos
     const assentoSelecionado = document.querySelector("#assento-selecionado");
     const fileiraSelecionada = document.querySelector("#fileira-selecionada");
     const statusAssento = document.querySelector("#status-assento");
 
-    // Captura o botão de confirmação da reserva
+    // Captura os elementos do contador e do resumo
+    const quantidadeAssentos = document.querySelector("#quantidade-assentos");
+    const resumoAssentos = document.querySelector("#resumo-assentos");
+
+    // Captura os botões de confirmação e limpeza
     const botaoConfirmar = document.querySelector("#confirmar-reserva");
+    const botaoLimpar = document.querySelector("#limpar-selecao");
 
-    // Armazena o assento que o usuário selecionou
-    let assentoAtual = null;
+    // Armazena todos os assentos selecionados
+    let assentosSelecionados = [];
 
 
-    // FUNCIONALIDADE 1: Selecionar e desmarcar assentos
+    // FUNÇÃO: Atualizar informações dos assentos
+    function atualizarInformacoes() {
+
+        // Atualiza a quantidade de assentos selecionados
+        quantidadeAssentos.textContent = assentosSelecionados.length;
+
+        // Verifica se existe algum assento selecionado
+        if (assentosSelecionados.length === 0) {
+
+            // Volta as informações para o estado inicial
+            assentoSelecionado.textContent = "Nenhum";
+            fileiraSelecionada.textContent = "--";
+            resumoAssentos.textContent = "Nenhum assento selecionado";
+            statusAssento.textContent = "Aguardando seleção";
+
+        } else {
+
+            // Cria uma lista com os números dos assentos
+            const numerosAssentos = assentosSelecionados.map(assento => assento.textContent);
+
+            // Exibe todos os assentos selecionados
+            assentoSelecionado.textContent = numerosAssentos.join(", ");
+
+            // Exibe as fileiras selecionadas
+            fileiraSelecionada.textContent = [...new Set(numerosAssentos.map(numero => numero.charAt(0)))].join(", ");
+
+            // Atualiza o resumo dos assentos
+            resumoAssentos.textContent = numerosAssentos.join(", ");
+
+            // Atualiza o status
+            statusAssento.textContent = "Assentos disponíveis para reserva";
+        }
+
+        // Habilita ou desabilita os botões
+        botaoConfirmar.disabled = assentosSelecionados.length === 0;
+        botaoLimpar.disabled = assentosSelecionados.length === 0;
+    }
+
+
+    // FUNCIONALIDADE 1: Selecionar e desmarcar vários assentos
     assentos.forEach(assento => {
 
         // Identifica quando o usuário clica em um assento
         assento.addEventListener("click", () => {
-
 
             // FUNCIONALIDADE 2: Verificar se o assento está ocupado
             if (assento.classList.contains("ocupado")) {
@@ -32,92 +75,89 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-
-            // Verifica se o usuário clicou novamente no mesmo assento
-            if (assentoAtual === assento) {
+            // Verifica se o assento já está selecionado
+            if (assentosSelecionados.includes(assento)) {
 
                 // Remove a seleção do assento
                 assento.classList.remove("selecionado");
 
-                // Limpa o assento armazenado
-                assentoAtual = null;
-
-                // Volta as informações para o estado inicial
-                assentoSelecionado.textContent = "Nenhum";
-                fileiraSelecionada.textContent = "--";
-                statusAssento.textContent = "Aguardando seleção";
-
-                // Desabilita o botão de confirmação
-                botaoConfirmar.disabled = true;
+                // Remove o assento da lista
+                assentosSelecionados = assentosSelecionados.filter(item => item !== assento);
 
             } else {
 
-                // Remove a seleção anterior, caso exista
-                if (assentoAtual !== null) {
-                    assentoAtual.classList.remove("selecionado");
-                }
-
-                // Marca o novo assento como selecionado
+                // Adiciona a classe de selecionado
                 assento.classList.add("selecionado");
 
-                // Guarda o novo assento selecionado
-                assentoAtual = assento;
-
-
-                // FUNCIONALIDADE 3: Mostrar informações do assento
-                // Exibe o número do assento escolhido
-                assentoSelecionado.textContent = assento.textContent;
-
-                // Identifica e mostra a fileira do assento
-                fileiraSelecionada.textContent = assento.textContent.charAt(0);
-
-                // Atualiza o status do assento
-                statusAssento.textContent = "Disponível para reserva";
-
-
-                // Habilita o botão de confirmação
-                botaoConfirmar.disabled = false;
-
+                // Adiciona o assento à lista
+                assentosSelecionados.push(assento);
             }
+
+            // Atualiza contador, resumo e informações
+            atualizarInformacoes();
 
         });
 
     });
 
 
-    // FUNCIONALIDADE 4: Confirmar a reserva
+    // FUNCIONALIDADE 3: Confirmar a reserva
     botaoConfirmar.addEventListener("click", () => {
 
         // Verifica se existe algum assento selecionado
-        if (assentoAtual === null) {
+        if (assentosSelecionados.length === 0) {
 
             // Exibe um aviso caso nenhum assento tenha sido escolhido
-            alert("Selecione um assento primeiro!");
+            alert("Selecione pelo menos um assento!");
 
             return;
         }
 
+        // Cria uma lista com os números dos assentos
+        const numerosAssentos = assentosSelecionados.map(assento => assento.textContent);
+
         // Exibe uma mensagem confirmando a reserva simulada
-        alert("Reserva simulada com sucesso! Assento: " + assentoAtual.textContent);
+        alert("Reserva simulada com sucesso! Assentos: " + numerosAssentos.join(", "));
 
 
-        // FUNCIONALIDADE 5: Marcar o assento como ocupado
-        // Remove a seleção e altera o status do assento
-        assentoAtual.classList.remove("selecionado");
-        assentoAtual.classList.add("ocupado");
+        // FUNCIONALIDADE 4: Marcar os assentos como ocupados
+        assentosSelecionados.forEach(assento => {
 
+            // Remove a seleção
+            assento.classList.remove("selecionado");
 
-        // FUNCIONALIDADE 6: Limpar as informações da seleção
-        assentoSelecionado.textContent = "Nenhum";
-        fileiraSelecionada.textContent = "--";
-        statusAssento.textContent = "Aguardando seleção";
+            // Marca o assento como ocupado
+            assento.classList.add("ocupado");
 
-        // Limpa o assento armazenado
-        assentoAtual = null;
+        });
 
-        // Desabilita novamente o botão de confirmação
-        botaoConfirmar.disabled = true;
+        // Limpa a lista de assentos selecionados
+        assentosSelecionados = [];
+
+        // Atualiza as informações da página
+        atualizarInformacoes();
 
     });
+
+
+    // FUNCIONALIDADE 5: Limpar todos os assentos selecionados
+    botaoLimpar.addEventListener("click", () => {
+
+        // Remove a seleção visual de todos os assentos
+        assentosSelecionados.forEach(assento => {
+            assento.classList.remove("selecionado");
+        });
+
+        // Esvazia a lista de assentos
+        assentosSelecionados = [];
+
+        // Atualiza as informações da página
+        atualizarInformacoes();
+
+    });
+
+
+    // Inicializa as informações da página
+    atualizarInformacoes();
 
 });
