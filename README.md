@@ -10,7 +10,7 @@ O sistema apresenta um mapa com 56 lugares (`A01` a `G08`) organizados em frente
 
 ## Publicação (GitHub Pages)
 
-- **Link da aplicação:** https://adriel12179.github.io/showmusical/ *(disponível após ativação do GitHub Pages na entrega final)*
+- **Link da aplicação:** https://adriel12179.github.io/showmusical
 
 ## Tecnologias utilizadas
 
